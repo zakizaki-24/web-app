@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Foods & Calories</title>
+<style>
+body { font-family: 'Segoe UI', Arial, sans-serif; background:#f6f7fb; margin:0; padding:20px; }
+.container { max-width:1000px; margin:auto; background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,0.1); }
+nav { margin-bottom: 20px; }
+nav a { margin-right:12px; text-decoration:none; padding:10px 16px; border-radius:6px; background:#eee; color:#333; transition:0.3s; display:inline-block; margin-bottom: 5px;}
+nav a:hover { background:#2b7cff; color:#fff; }
+nav a.active { background:#2b7cff; color:#fff; font-weight:bold; }
+table { width:100%; border-collapse:collapse; margin-top:20px; }
+th, td { padding:12px; border-bottom:1px solid #ddd; text-align:left; }
+th { background:#2b7cff; color:white; }
+tr:hover { background:#f9f9f9; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Foods & Calories (per 100g)</h1>
+<nav>
+    <a href="#" onclick="loadCategory('Vegetables')" id="btnVegetables">Vegetables</a>
+    <a href="#" onclick="loadCategory('Grains')" id="btnGrains">Grains</a>
+    <a href="#" onclick="loadCategory('Meat')" id="btnMeat">Meat</a>
+    <a href="#" onclick="loadCategory('Fruits')" id="btnFruits">Fruits</a>
+    <a href="#" onclick="loadCategory('All')" id="btnAll" style="float:right; background:#333; color:white;">All Foods</a>
+</nav>
+<h3 id="categoryTitle">Showing: All</h3>
+<table>
+<thead>
+<tr>
+    <th>Food</th>
+    <th>Category</th>
+    <th>Calories (kcal)</th>
+    <th>Protein (g)</th>
+    <th>Notes</th>
+</tr>
+</thead>
+<tbody id="foodsTable">
+    <tr><td colspan="5">Loading...</td></tr>
+</tbody>
+</table>
+</div>
+
+<script>
+function loadCategory(category) {
+    document.getElementById("categoryTitle").innerText = "Showing: " + (category === "All" ? "All Foods" : category);
+    
+    // Manage Active Buttons
+    document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+    let btnId = "btn" + (category === "All" ? "All" : category);
+    let activeBtn = document.getElementById(btnId);
+    if(activeBtn) activeBtn.classList.add("active");
+
+    // Build URL
+    let url = "foods";
+    if (category !== "All") {
+        url += "?category=" + encodeURIComponent(category);
+    }
+
+    fetch(url)
+        .then(r => {
+            if(r.ok) return r.text(); // Fetch as raw text, not JSON
+            throw new Error("Server error (Status: " + r.status + ")"); 
+        })
+        .then(xmlText => {
+            const parser = new DOMParser();
+            const xmlDoc = parser.parseFromString(xmlText, "application/xml");
+            
+            // Check for server-side errors in the XML response
+            const errorElement = xmlDoc.querySelector('error');
+            if (errorElement) {
+                throw new Error("Server XML Error: " + errorElement.textContent);
+            }
+            
+            // Get all <food> elements
+            const foods = xmlDoc.querySelectorAll('food'); 
+            const tbody = document.getElementById("foodsTable");
+            tbody.innerHTML = "";
+            
+            if (foods.length === 0) {
+                tbody.innerHTML = "<tr><td colspan='5' style='text-align:center;'>No foods found.</td></tr>";
+                return;
+            }
+            
+            foods.forEach(food => {
+                // Extract data using querySelector and textContent
+                const name = food.querySelector('name').textContent;
+                const cat = food.querySelector('category').textContent;
+                const kcal = food.querySelector('kcal').textContent;
+                // Parse protein as float and format it
+                const protein = parseFloat(food.querySelector('protein').textContent).toFixed(1); 
+                const notes = food.querySelector('notes').textContent;
+
+                tbody.innerHTML += `
+                <tr>
+                    <td>${name}</td>
+                    <td>${cat}</td>
+                    <td>${kcal}</td>
+                    <td>${protein}</td>
+                    <td>${notes}</td>
+                </tr>`;
+            });
+        })
+        .catch((e) => {
+            console.error(e);
+            document.getElementById("foodsTable").innerHTML = "<tr><td colspan='5' style='color:red; text-align:center;'>Error loading data: " + e.message + "</td></tr>";
+        });
+}
+
+// Initial Load
+loadCategory("All");
+</script>
+</body>
+</html>

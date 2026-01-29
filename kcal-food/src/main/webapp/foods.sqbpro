@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><sqlb_project><db path="foods.db" readonly="0" foreign_keys="1" case_sensitive_like="0" temp_store="0" wal_autocheckpoint="1000" synchronous="2"/><attached/><window><main_tabs open="structure browser pragmas query" current="1"/></window><tab_structure><column_width id="0" width="300"/><column_width id="1" width="0"/><column_width id="2" width="100"/><column_width id="3" width="1584"/><column_width id="4" width="0"/><expanded_item id="0" parent="1"/><expanded_item id="1" parent="1"/><expanded_item id="2" parent="1"/><expanded_item id="3" parent="1"/></tab_structure><tab_browse><table title="foods" custom_title="0" dock_id="1" table="4,5:mainfoods"/><dock_state state="000000ff00000000fd0000000100000002000004f40000021efc0100000001fb000000160064006f0063006b00420072006f00770073006500310100000000000004f40000011e00ffffff0000025b0000000000000004000000040000000800000008fc00000000"/><default_encoding codec=""/><browse_table_settings><table schema="main" name="foods" show_row_id="0" encoding="" plot_x_axis="" unlock_view_pk="_rowid_" freeze_columns="0"><sort/><column_widths><column index="1" value="29"/><column index="2" value="202"/><column index="3" value="85"/><column index="4" value="31"/><column index="5" value="48"/><column index="6" value="124"/></column_widths><filter_values/><conditional_formats/><row_id_formats/><display_formats/><hidden_columns/><plot_y_axes/><global_filter/></table></browse_table_settings></tab_browse><tab_sql><sql name="SQL 1*">INSERT INTO foods(name, category, kcal, protein, notes) VALUES
+-- Vegetables
+('Onion', 'Vegetables', 40, 1.1, 'per 100g'),
+('Broccoli', 'Vegetables', 34, 2.8, 'per 100g'),
+('Spinach', 'Vegetables', 23, 2.9, 'per 100g'),
+('Tomato', 'Vegetables', 18, 0.9, 'per 100g'),
+('Potato', 'Vegetables', 77, 2.0, 'per 100g'),
+('Sweet Potato', 'Vegetables', 86, 1.6, 'per 100g'),
+('Carrot', 'Vegetables', 41, 0.9, 'per 100g'),
+
+-- Grains
+('Rice', 'Grains', 130, 2.7, 'cooked per 100g'),
+('Corn', 'Grains', 86, 3.2, 'per 100g'),
+('Oats', 'Grains', 389, 16.9, 'per 100g'),
+('Pumpkin seed', 'Grains', 450, 41.0, 'per 100g'),
+('Barley', 'Grains', 354, 12.5, 'per 100g'),
+('Wheat', 'Grains', 342, 13.2, 'per 100g'),
+('Lentils', 'Grains', 116, 9.0, 'cooked per 100g'),
+('Beans', 'Grains', 139, 9.7, 'cooked per 100g'),
+
+-- Meats
+('Chicken breast', 'Meat', 165, 31.0, 'per 100g'),
+('Chicken liver', 'Meat', 119, 16.9, 'per 100g'),
+('Lamb', 'Meat', 294, 25.0, 'per 100g'),
+('Sheep liver', 'Meat', 139, 20.0, 'per 100g'),
+('Beef', 'Meat', 250, 26.0, 'per 100g'),
+('Beef liver', 'Meat', 135, 20.0, 'per 100g'),
+('Tuna (canned)', 'Meat', 132, 28.0, 'per 100g'),
+
+-- Fruits
+('Apple', 'Fruits', 52, 0.3, 'per 100g'),
+('Banana', 'Fruits', 89, 1.1, 'per 100g'),
+('Orange', 'Fruits', 47, 0.9, 'per 100g'),
+('Strawberry', 'Fruits', 33, 0.7, 'per 100g'),
+('Blue berry', 'Fruits', 57, 0.7, 'per 100g'),
+('Watermelon', 'Fruits', 30, 0.6, 'per 100g');</sql><current_tab id="0"/></tab_sql></sqlb_project>
